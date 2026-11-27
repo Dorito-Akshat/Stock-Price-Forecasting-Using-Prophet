@@ -1,0 +1,17 @@
+stock,model,n_forecasts,MAPE_%,MAE,RMSE,DirAcc_%,MAE_vs_naive
+Adani Green Energy,Naive,125.0,3.812,55.966,86.34,,1.0
+Adani Green Energy,Drift,125.0,4.03,59.315,89.912,36.0,1.06
+Adani Green Energy,"ARIMA(1,1,1)",125.0,4.209,61.584,93.628,52.8,1.1
+Adani Green Energy,Prophet (tuned),125.0,8.277,121.05,168.108,44.8,2.163
+Adani Energy Solutions,Naive,125.0,4.564,42.696,64.4,,1.0
+Adani Energy Solutions,Drift,125.0,4.639,43.354,64.948,37.6,1.015
+Adani Energy Solutions,"ARIMA(1,1,1)",125.0,4.887,45.389,67.958,44.8,1.063
+Adani Energy Solutions,Prophet (tuned),125.0,5.74,51.057,79.341,63.2,1.196
+Reliance Infra,Naive,125.0,5.775,14.937,22.312,,1.0
+Reliance Infra,Drift,125.0,5.865,15.142,22.384,46.4,1.014
+Reliance Infra,"ARIMA(1,1,1)",125.0,6.005,15.4,22.233,44.8,1.031
+Reliance Infra,Prophet (tuned),125.0,10.151,26.34,34.634,64.0,1.763
+Bajaj Electricals Ltd,Naive,125.0,2.057,18.116,24.974,,1.0
+Bajaj Electricals Ltd,Drift,125.0,2.122,18.707,25.97,43.2,1.033
+Bajaj Electricals Ltd,"ARIMA(1,1,1)",125.0,2.031,17.934,24.725,64.8,0.99
+Bajaj Electricals Ltd,Prophet (tuned),125.0,6.648,57.684,73.382,57.6,3.184

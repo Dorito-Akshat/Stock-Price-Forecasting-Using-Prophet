@@ -1,406 +1,57 @@
-\# 📈 Indian Stock Price Forecasting using Facebook Prophet
+# Stock Price Forecasting Using Prophet
 
+Can a tuned Prophet model beat simple baselines at forecasting Indian stock prices one week ahead?
 
+**Short answer: no.** Prophet was worse than a naive "last close" forecast on all four stocks.
 
-A time-series forecasting project that predicts future stock prices of selected Indian companies using \*\*Facebook Prophet\*\*, historical market data from \*\*Yahoo Finance\*\*, and Python.
+## Results
 
+Walk-forward test, Jul–Dec 2024, 5-trading-day horizon, 125 forecasts per stock.
 
+| Stock | Naive MAPE | Prophet MAPE | Prophet MAE ÷ naive MAE |
+|---|---|---|---|
+| Adani Green Energy | 3.81% | 8.28% | 2.16 |
+| Adani Energy Solutions | 4.56% | 5.74% | 1.20 |
+| Reliance Infra | 5.78% | 10.12% | 1.76 |
+| Bajaj Electricals | 2.06% | 6.65% | 3.19 |
 
-This project demonstrates an end-to-end forecasting workflow including data collection, preprocessing, model training, evaluation, and visualization.
+Drift and ARIMA(1,1,1) baselines landed within about 10% of naive. No model beat naive by a meaningful margin, which is consistent with short-horizon prices behaving close to a random walk.
 
+![MAE relative to naive](notebook/images/mae_vs_naive.png)
 
+## Method
 
-\---
+- **Data:** daily adjusted closes, Jan 2020 – Dec 2024, via yfinance (2 BSE and 2 NSE stocks).
+- **Validation:** expanding-window walk-forward, with a new forecast origin every 5 trading days.
+- **Prophet:** fit on log prices; hyperparameters tuned on a separate validation window, and the test window evaluated once.
+- **Baselines:** naive, drift, ARIMA(1,1,1).
+- **Metrics:** MAPE, MAE, RMSE, directional accuracy, and MAE relative to naive.
 
-
-
-\## 📌 Project Overview
-
-
-
-Stock price forecasting is a challenging problem due to market volatility and changing trends. This project applies Facebook Prophet, a forecasting library developed by Meta, to model historical stock prices and generate future forecasts for selected Indian stocks.
-
-
-
-The project includes:
-
-
-
-\- Historical data collection using Yahoo Finance
-
-\- Data preprocessing and cleaning
-
-\- Time-series forecasting with Prophet
-
-\- Forecast visualization
-
-\- Model evaluation using MAPE and RMSE
-
-\- Forecast plots for each stock
-
-
-
-\---
-
-
-
-\## 🎯 Objective
-
-
-
-The objective of this project is to build a robust forecasting pipeline capable of:
-
-
-
-\- Downloading historical stock data automatically
-
-\- Forecasting future closing prices
-
-\- Evaluating forecasting performance
-
-\- Visualizing predicted trends
-
-\- Demonstrating practical applications of time-series forecasting in finance
-
-
-
-\---
-
-
-
-\## 📊 Stocks Analyzed
-
-
-
-\- Adani Green Energy
-
-\- Adani Energy Solutions
-
-\- Reliance Infrastructure
-
-\- Bajaj Electricals Ltd.
-
-
-
-\---
-
-
-
-\## 🛠️ Technologies Used
-
-
-
-\- Python
-
-\- Pandas
-
-\- NumPy
-
-\- Matplotlib
-
-\- Facebook Prophet
-
-\- yfinance
-
-\- Scikit-learn
-
-
-
-\---
-
-
-
-\## ⚙️ Methodology
-
-
-
-\### 1. Data Collection
-
-
-
-Historical daily stock prices are downloaded directly from Yahoo Finance using the `yfinance` library.
-
-
-
-\### 2. Data Preprocessing
-
-
-
-\- Missing values handled using forward/backward fill
-
-\- MultiIndex columns handled for compatibility with newer versions of yfinance
-
-\- Empty datasets skipped safely
-
-
-
-\### 3. Train-Test Split
-
-
-
-The dataset is divided into training and testing periods for model evaluation.
-
-
-
-\### 4. Forecasting
-
-
-
-Facebook Prophet is trained separately for each stock using:
-
-
-
-\- Trend modeling
-
-\- Automatic changepoint detection
-
-\- Seasonality estimation
-
-
-
-\### 5. Model Evaluation
-
-
-
-Performance is evaluated using:
-
-
-
-\- Mean Absolute Percentage Error (MAPE)
-
-\- Root Mean Squared Error (RMSE)
-
-
-
-\---
-
-
-
-\## 📈 Results
-
-
-
-| Stock | MAPE (%) | RMSE |
-
-|--------|---------:|------:|
-
-| Adani Green Energy | \*\*3.98\*\* | 79.10 |
-
-| Adani Energy Solutions | \*\*3.07\*\* | 41.55 |
-
-| Reliance Infrastructure | \*\*3.62\*\* | 7.12 |
-
-| Bajaj Electricals Ltd. | \*\*11.79\*\* | 126.77 |
-
-
-
-\### Observations
-
-
-
-\- Prophet performed well on most stocks with MAPE below 5%.
-
-\- Reliance Infrastructure achieved the lowest RMSE.
-
-\- Bajaj Electricals showed relatively higher forecasting error, likely due to increased price volatility.
-
-\- The project demonstrates Prophet's effectiveness for capturing long-term trends while highlighting limitations for highly volatile stocks.
-
-
-
-\---
-
-
-
-\## 📷 Forecast Visualizations
-
-
-
-\### Adani Green Energy
-
-
-
-!\[Adani Green Energy Forecast](images/Adani\_Green\_Energy\_forecast.png)
-
-
-
-\---
-
-
-
-\### Adani Energy Solutions
-
-
-
-!\[Adani Energy Solutions Forecast](images/Adani\_Energy\_Solutions\_forecast.png)
-
-
-
-\---
-
-
-
-\### Reliance Infrastructure
-
-
-
-!\[Reliance Infrastructure Forecast](images/Reliance\_Infra\_forecast.png)
-
-
-
-\---
-
-
-
-\### Bajaj Electricals
-
-
-
-!\[Bajaj Electricals Forecast](images/Bajaj\_Electricals\_Ltd\_forecast.png)
-
-
-
-\---
-
-
-
-\## 📂 Project Structure
-
-
+## Run it
 
 ```
-
-Stock-Price-Forecasting-Using-Prophet/
-
-│
-
-├── notebook/
-
-│   └── Stock Price Forecasting Using Prophet.ipynb
-
-│
-
-├── images/
-
-│   ├── Adani\_Green\_Energy\_forecast.png
-
-│   ├── Adani\_Energy\_Solutions\_forecast.png
-
-│   ├── Reliance\_Infra\_forecast.png
-
-│   └── Bajaj\_Electricals\_Ltd\_forecast.png
-
-│
-
-├── requirements.txt
-
-├── README.md
-
-└── .gitignore
-
-```
-
-
-
-\---
-
-
-
-\## ▶️ Installation
-
-
-
-Clone the repository
-
-
-
-```bash
-
-git clone https://github.com/yourusername/Stock-Price-Forecasting-Using-Prophet.git
-
-```
-
-
-
-Install the dependencies
-
-
-
-```bash
-
 pip install -r requirements.txt
-
+jupyter notebook notebook/stock_forecasting_walk_forward.ipynb
 ```
 
+The first run downloads the data (cached to `notebook/data/`) and takes a few minutes.
 
-
-Run the notebook
-
-
-
-```bash
-
-jupyter notebook
+## Repo layout
 
 ```
-
-
-
-Open:
-
-
-
+notebook/   current notebook, plus results/, images/, data/
+archive/    v1 (single train/test split, no baselines)
 ```
 
-Stock Price Forecasting Using Prophet.ipynb
+## Iteration log
 
-```
+- **v1 (`archive/`):** one train/test split scored on 7 forecast days per stock, with no baseline. Prophet looked accurate (MAPE 3–4% on three stocks), but the sample was tiny and nothing was compared against.
+- **v2 (current):** walk-forward validation, separate tuning window, and baselines. This showed that v1's results did not hold up against a naive forecast.
 
+## Limitations
 
+25 overlapping forecast origins per stock, one test window, price history only, and event-driven shocks in the test period (for example, the Adani group selloff in late November 2024). Details are in the notebook.
 
-\---
+## License
 
-
-
-\## 🚀 Future Improvements
-
-
-
-\- Incorporate technical indicators (RSI, MACD, Moving Averages)
-
-\- Compare Prophet with ARIMA, LSTM, and XGBoost models
-
-\- Include macroeconomic and news sentiment features
-
-\- Develop an interactive forecasting dashboard using Streamlit
-
-\- Automate periodic model retraining
-
-
-
-\---
-
-
-
-\## 👨‍💻 Author
-
-
-
-\*\*Akshat Gupta\*\*
-
-
-
-B.Com (Hons.)  
-
-Shri Ram College of Commerce (SRCC)  
-
-University of Delhi
-
-
-
-\---
-
-
-
-\## ⭐ If you found this project interesting, consider giving the repository a star!
-
+See [LICENSE](LICENSE).

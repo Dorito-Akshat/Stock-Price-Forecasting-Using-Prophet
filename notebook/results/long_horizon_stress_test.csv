@@ -1,0 +1,9 @@
+stock,date,actual,naive,prophet,naive_err_%,prophet_err_%
+Adani Green Energy,2025-05-12,941.25,1788.1,1676.55,89.97,78.12
+Adani Green Energy,2025-05-13,957.95,1788.1,1676.13,86.66,74.97
+Adani Energy Solutions,2025-05-12,893.75,997.95,859.56,11.66,-3.83
+Adani Energy Solutions,2025-05-13,903.7,997.95,859.1,10.43,-4.93
+Reliance Infra,2025-05-12,255.35,199.93,59.54,-21.7,-76.68
+Reliance Infra,2025-05-13,265.05,199.93,59.34,-24.57,-77.61
+Bajaj Electricals Ltd,2025-05-12,602.09,1039.52,808.14,72.65,34.22
+Bajaj Electricals Ltd,2025-05-13,602.59,1039.52,807.77,72.51,34.05
